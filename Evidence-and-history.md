@@ -62,13 +62,13 @@ result is not a current installation recommendation.
 From a development checkout with the development tools installed:
 
 ```bash
-uv sync --group dev
+uv sync --locked --group dev
 just verify
 ```
 
 The gate runs Python and shell behavior tests, unit syntax verification,
 ShellCheck, shfmt, Ruff, REUSE licensing, publication/privacy policy, and whitespace
-checks. See [the checked-in gate](https://github.com/volcmen/forza-motorsport-linux/blob/07db4b4560db29d4d86fc81e36676315392a5077/justfile) and [CI setup](https://github.com/volcmen/forza-motorsport-linux/blob/07db4b4560db29d4d86fc81e36676315392a5077/.github/workflows/verify.yml)
+checks. See [the checked-in gate](https://github.com/volcmen/forza-motorsport-linux/blob/f6bf8168117651d686ab9771d247f9a3532de626/justfile) and [CI setup](https://github.com/volcmen/forza-motorsport-linux/blob/f6bf8168117651d686ab9771d247f9a3532de626/.github/workflows/verify.yml)
 for its host-tool requirements. These tests use synthetic or temporary roots;
 they do not prove gameplay, account sign-in, networking, or invite delivery.
 
@@ -79,6 +79,21 @@ release boundaries above. Edit guidance using GitHub’s **Edit** button on the 
 its default branch. Keep manifests and raw
 evidence authoritative for exact identities. Do not rewrite old observations as
 new validation results.
+
+## Security and maintenance
+
+Read the [security audit, 2026-09-05](https://github.com/volcmen/forza-motorsport-linux/blob/f6bf8168117651d686ab9771d247f9a3532de626/evidence/security-audit-2026-09-05.md)
+for the findings, fixes, reviewed scanner alerts, and limits of the review.
+The audit covers this repository and its Python dependencies; it does not certify
+downloaded Proton, Wine, Xodus, or Microsoft binaries as vulnerability-free.
+
+Changes to `main` require a pull request and passing `verify` and CodeQL checks.
+Versioned release tags are protected against rewriting and deletion. Dependabot
+proposes dependency updates for review; secret scanning and push protection are enabled.
+
+For a suspected vulnerability, follow the [security policy](https://github.com/volcmen/forza-motorsport-linux/security/policy)
+and [report it privately](https://github.com/volcmen/forza-motorsport-linux/security/advisories/new).
+For ordinary fixes and improvements, see [Contributing](https://github.com/volcmen/forza-motorsport-linux/blob/main/.github/CONTRIBUTING.md).
 
 ## Releases and archive
 
