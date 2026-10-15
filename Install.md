@@ -66,12 +66,17 @@ Source archives and build provenance are available on the same release.
 
 ## 3. Install the SteamOS login and overlay app
 
-On SteamOS, use the existing Flathub remote from Discover:
+On SteamOS, install these in your user account. Ensure the official Flathub remote
+exists for that account, then install the runtime and verified app bundle:
 
 ```bash
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install --user flathub org.gnome.Platform/x86_64/50
 flatpak install --user artifacts/forza-xodus-preview.flatpak
 ```
+
+The remote command preserves an existing remote of that name; it does not change
+the system-wide installation. See [Flatpak's user/remote documentation](https://docs.flatpak.org/en/latest/using-flatpak.html).
 
 The preview checks the exact app and tested runtime commits. If a newer runtime
 is installed, stop and report the version; do not downgrade a runtime or edit the
