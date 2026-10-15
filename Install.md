@@ -1,8 +1,34 @@
 [Home](https://github.com/volcmen/forza-motorsport-linux/wiki/Home) · **Install → [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify)** · [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting) · [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
 
-Use the **v0.2.0 bootstrap** for a new setup. It downloads the open-source
-components and walks you through the remaining Steam checkpoints.
-If you already have the reviewed local builds, use [Advanced setup](https://github.com/volcmen/forza-motorsport-linux/wiki/Advanced-setup).
+**Fresh v0.2.0 installation is currently blocked.** The downloaded stock
+GE-Proton11-3 archive lacks required Forza Wine core fixes. The maintainer's
+historical working custom build does not prove this fresh-download path works.
+See [#7](https://github.com/volcmen/forza-motorsport-linux/issues/7) and
+[#8](https://github.com/volcmen/forza-motorsport-linux/issues/8).
+
+Current `main` stops a fresh Prepare before downloading this known incomplete
+base. The old `v0.2.0` tag does not contain that protection. Contributor fixes in
+[PR #9](https://github.com/volcmen/forza-motorsport-linux/pull/9) repair specific
+extraction, retry, and runtime-mode defects; a complete custom Proton artifact
+and the whole-tree fingerprint problem still need work. Do not change accepted
+hashes, remove journals, or use an unreviewed binary mirror to force installation.
+
+Already playing successfully? Keep your current tool and recovery records.
+For inspection, use `./setup status` and your installed `forza-doctor`. For an
+interrupted bootstrap, start with [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery).
+The [advanced workflow](https://github.com/volcmen/forza-motorsport-linux/wiki/Advanced-setup)
+still requires its exact reviewed local builds; it does not manufacture a missing
+custom Proton tool.
+
+**Steam Deck / SteamOS:** read the [current support status](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
+The new read-only `./setup platform-check` works without `uv`; it does not install
+components or certify gameplay.
+
+<details>
+<summary>Historical v0.2.0 workflow and checkpoint reference — not a fresh-install recommendation</summary>
+
+The steps below describe the shipped v0.2.0 workflow so existing installation
+and recovery records remain understandable. They do not resolve the blockers above.
 
 ## 1. Check the requirements
 
@@ -118,3 +144,5 @@ and caches are retained for diagnosis, and their locations are printed. This pat
 still enforces the approved artifact hashes.
 
 Need to undo bootstrap? Use [the bootstrap recovery path](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery#undo-bootstrap).
+
+</details>

@@ -23,6 +23,10 @@ A `FAIL` in that check is not permission to patch an unknown build.
 
 | Symptom | Next step |
 | --- | --- |
+| Fresh bootstrap says the stock Proton base is incomplete | The v0.2 download lacks required custom Wine core fixes. See [installation status](https://github.com/volcmen/forza-motorsport-linux/wiki/Install) and [#7](https://github.com/volcmen/forza-motorsport-linux/issues/7). Do not bypass the artifact or patch hashes. |
+| SteamOS login app or overlay cannot load | The tested SteamOS 3.8.14 image lacks WebKitGTK 4.1 and libadwaita needed by the released GUI tools. See [Steam Deck](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck); disabling the read-only system is not the supported remedy. |
+| Fingerprint mismatch after Steam launched or Finish changed the tool | Preserve the tool and transaction records. [#8](https://github.com/volcmen/forza-motorsport-linux/issues/8) remains open; do not delete the journal, ignore executable files in the fingerprint, or accept a newly computed hash as trusted. |
+| Hang at the first splash screen after manually copying DLLs | Check for case-insensitive duplicate DLL names in the game directory. A contributor's resolved case had both `XGameRuntime.dll` and `xgameruntime.dll`. The read-only `./setup platform-check` detects such collisions. Preserve both files and compare them with the installation manifest before correcting anything. This is one observed cause, not a diagnosis for every hang. |
 | Bootstrap stopped at a Steam or DLL checkpoint | Complete the printed action, then resume from the same checkout and inputs. See [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install#3-start-bootstrap-and-follow-its-steam-checkpoint). |
 | Flatpak Steam or game in another library | This bootstrap layout is unsupported. Changing launch flags cannot fix its path assumptions. |
 | Native library missing | Check the [required host libraries](https://github.com/volcmen/forza-motorsport-linux/wiki/Install#1-check-the-requirements); bootstrap does not install packages. |
@@ -61,5 +65,10 @@ parts of [the game checklist](https://github.com/volcmen/forza-motorsport-linux/
 Read excerpts before sharing. Remove account identifiers, gamertags, XUIDs,
 authorization data, proof keys, invite/activation data, and private paths. Never
 attach the licensed DLL or credential store. The tools do not upload runtime logs.
+
+For native Steam layout and SteamOS prerequisite checks, current `main` also has
+`./setup platform-check --json`. Its output omits private library paths and never
+claims Steam Deck gameplay. An additional-library diagnostic pass does not make
+that layout supported by the mutating installer.
 
 [Open a project issue](https://github.com/volcmen/forza-motorsport-linux/issues)

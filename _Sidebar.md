@@ -5,6 +5,7 @@
 **Set up and play**
 
 - [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)
+- [Steam Deck / SteamOS](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck)
 - [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify)
 - [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting)
 - [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)

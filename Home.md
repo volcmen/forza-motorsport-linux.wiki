@@ -4,7 +4,11 @@ Get from a Steam installation to your first drive, with a way back if setup goes
 This community project brings together a dedicated Proton tool, Xodus for Xbox
 services, and the fixes used to get Forza Motorsport running on Linux.
 
-**New here? [Install Forza's Linux setup →](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)**
+**New here? [Check the installation status →](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)**
+
+Fresh v0.2.0 bootstrap is currently blocked by an incomplete stock Proton base
+and transaction/fingerprint issues. Preserve an existing working custom setup.
+[Steam Deck support is in development](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
 
 ## Is this for my system?
 
@@ -13,8 +17,9 @@ of Forza Motorsport (AppID 2440510) in the primary Steam library**.
 Flatpak Steam and additional game libraries are not supported by the installer.
 You'll need your own licensed Microsoft threading DLL; it is not included.
 
-The **v0.2.0 prerelease has been tested in-game by the maintainer on one system**.
-It remains experimental. The detailed, dated gameplay matrix belongs to v0.1;
+The maintainer's **existing custom FM setup worked in-game on one desktop**.
+That historical result does not establish fresh bootstrap or Steam Deck success.
+The detailed, dated gameplay matrix belongs to v0.1;
 see [what was tested](https://github.com/volcmen/forza-motorsport-linux/wiki/Evidence-and-history#what-was-tested) before drawing wider conclusions.
 **Incoming invite notifications are not supported.**
 
@@ -23,6 +28,7 @@ see [what was tested](https://github.com/volcmen/forza-motorsport-linux/wiki/Evi
 | I want to… | Go to |
 | --- | --- |
 | Set up the game for the first time | [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install) — requirements, commands, and checkpoints |
+| Check Steam Deck / SteamOS readiness | [Steam Deck](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck) — diagnostics, current blockers, and validation limits |
 | Start driving or invite a friend | [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify) — Steam settings and a first-session checklist |
 | Understand an error | [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting) — symptoms and the next useful check |
 | Resume, undo, or remove a setup | [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery) — choose the command for your installation |
