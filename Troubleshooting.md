@@ -37,7 +37,7 @@ A `FAIL` in that check is not permission to patch an unknown build.
 | Native library missing | Check the [required host libraries](https://github.com/volcmen/forza-motorsport-linux/wiki/Install#1-check-the-requirements); bootstrap does not install packages. |
 | AP702 HDD/SSD rejection | The composed tool already includes the reviewed storage change. For a legacy manual setup, inspect the exact-build mountmgr fallback. Do not patch the composed tool or add an SSD launch flag. |
 | Controller works elsewhere but not in Forza | Check Steam Input is disabled and the reviewed build is selected. For a manual setup, inspect the controller fallback. |
-| Secret Service or credential-store failure | Ensure KDE Wallet exposes `org.freedesktop.secrets` or has an activatable KDE provider in your user D-Bus session. Do not add a competing keyring daemon. |
+| Secret Service or credential-store failure | Ensure KDE Wallet exposes `org.freedesktop.secrets` or has an activatable KDE provider in your user D-Bus session. For the preview's post-reboot `ServiceUnknown` failure, use the [tested activation workaround](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck#wallet-activation-after-reboot). Do not add a competing keyring daemon. |
 | Xodus service refuses a direct start | Expected: the service requires a launcher ownership token. Use the generated Steam launch options. |
 | Socket readiness timeout | Inspect the user journal locally and confirm you used the generated Steam line. Do not enable a permanent Xodus service. |
 | No incoming invite notification | Unsupported. Open the explicit Xbox picker; see [Invite or join](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify#invite-or-join-a-friend). |

@@ -3,7 +3,8 @@
 # Steam Deck and SteamOS
 
 **The v0.3.0-preview.1 installer and runtime passed controlled SteamOS VM tests.
-Physical Steam Deck gameplay is not yet validated.** The preview supplies a
+Real Microsoft sign-in later succeeded, but Forza remained at a white window
+before its menu. Physical Steam Deck gameplay is not yet validated.** The preview supplies a
 complete custom Proton tool, a separate user bundle, and a Flatpak login/overlay
 app. SteamOS stays read-only. Use [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)
 for the exact preview steps and [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
@@ -31,7 +32,7 @@ Native GUI dependency warnings on SteamOS are expected before installing the
 preview Flatpak. Missing native service libraries and ambiguous layouts still
 need resolution. A passing diagnostic establishes prerequisites, not gameplay.
 
-## What passed in QEMU
+## Earlier controlled qualification
 
 The disposable guest used Valve's installed SteamOS 3.8.14 image, KDE Plasma X11,
 an ordinary user session, and software graphics. The game metadata and private
@@ -50,6 +51,38 @@ Proton launcher. There was no authenticated Steam game launch or Microsoft accou
 The [dated validation record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/composed-preview-validation-2026-10-15.md)
 and [build/source record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/composed-preview-build-2026-10-15.md)
 identify exact inputs, revisions, checks, and limits.
+
+## Later real-account and game test
+
+The [real-account follow-up](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/steamos-real-account-test-2026-10-15.md)
+used the licensed Steam game, actual threading DLL, an authenticated Steam client,
+and Venus graphics in an isolated SteamOS VM. Microsoft password/MFA sign-in
+completed; its wallet records survived a full VM reboot. The real game created
+its prefix, reached the installed launcher and native service, and then remained
+at a white window before the menu. Lower logging and a SHA-256-verified local
+ext4 copy did not resolve the observed startup blocker. Basic Direct3D 12
+readback and presentation worked in a separate scratch test.
+
+### Wallet activation after reboot
+
+The reboot exposed a native-launcher failure when KDE's existing Secret Service
+had not started. [PR #17](https://github.com/volcmen/forza-motorsport-linux/pull/17)
+adds activation of the existing desktop provider before a new Xodus session.
+The tagged `v0.3.0-preview.1` checkout predates that correction. On the tested
+SteamOS KDE image, an existing installation can use this session-scoped workaround
+before launching the game:
+
+```sh
+busctl --user --timeout=5 call org.freedesktop.DBus /org/freedesktop/DBus \
+  org.freedesktop.DBus StartServiceByName su org.kde.secretservicecompat 0
+```
+
+This uses the installed KDE provider. Preserve the accepted installation files;
+replacing its managed launcher manually invalidates integrity checks. The fix
+addresses service startup; it does not establish successful game-menu or gameplay
+behavior.
+
+## What virtualization establishes
 
 Containers were useful for pinned, isolated compilation and dependency tests.
 QEMU was useful for installed-OS dependencies, desktop applications, user services,

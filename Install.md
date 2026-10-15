@@ -130,6 +130,11 @@ installed native path on a suitable Arch desktop. Do not post authentication log
 or tokens. Apply the exact Steam launch options printed by Finish; print them again
 with `./scripts/print-steam-options`. Then follow [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify).
 
+After reboot, the tagged `v0.3.0-preview.1` native launcher can encounter an
+inactive KDE Secret Service. Use the [tested wallet-activation workaround](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck#wallet-activation-after-reboot)
+before launching. The later launcher correction is described there; preserve
+your accepted installation instead of replacing managed files by hand.
+
 For the SteamOS overlay, start it while the game/Xodus service is running:
 
 ```bash
