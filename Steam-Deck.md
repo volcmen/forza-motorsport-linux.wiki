@@ -28,6 +28,11 @@ including mounted microSD metadata, without proving physical storage behavior.
 It never creates a prefix, copies/deletes DLLs, selects an ambiguous installation,
 or uploads results. `./setup platform-check --json` omits private library paths.
 
+The current `main` checkout also checks read/write/search access to the actual
+game directory and reports free space on its filesystem. This catches a game
+folder mounted separately from the library root. It performs no write probe and
+does not change permissions. The tagged preview predates these extra checks.
+
 Native GUI dependency warnings on SteamOS are expected before installing the
 preview Flatpak. Missing native service libraries and ambiguous layouts still
 need resolution. A passing diagnostic establishes prerequisites, not gameplay.
@@ -59,9 +64,14 @@ used the licensed Steam game, actual threading DLL, an authenticated Steam clien
 and Venus graphics in an isolated SteamOS VM. Microsoft password/MFA sign-in
 completed; its wallet records survived a full VM reboot. The real game created
 its prefix, reached the installed launcher and native service, and then remained
-at a white window before the menu. Lower logging and a SHA-256-verified local
-ext4 copy did not resolve the observed startup blocker. Basic Direct3D 12
-readback and presentation worked in a separate scratch test.
+at a white window before the menu. Steam's official file verification completed
+successfully after correcting ownership of the isolated ext4 disk's root
+directory. A further game launch with verified files, writable storage and normal
+synchronization settings still did not reach the menu. Lower logging and a
+controlled fsync comparison also did not resolve the blocker; diagnostic overrides
+were removed afterward. Basic Direct3D 12 readback and presentation worked in a
+separate scratch test, but swap-chain cleanup still timed out. The dated report
+records the observed callbacks, wait samples, controls and limits.
 
 ### Wallet activation after reboot
 
