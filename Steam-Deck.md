@@ -64,6 +64,14 @@ graphical Steam onboarding or Forza installation. See the
 [dated evidence](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/steamos-2026-10-15.md)
 for the image hashes, versions, setup, and limits.
 
+A complete custom Proton test build has since passed **26 Wine API regression
+checks in the installed SteamOS guest**, with the optional invite-relay test
+skipped. It also fixes a reproduced crash when async tracing is enabled. The test
+used a fresh prefix and raw Wine; Steam onboarding, account sign-in, and the game
+were not involved. The [build record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/custom-proton-build-2026-10-15.md)
+identifies the candidate and remaining acceptance work. It is not yet a published
+or trusted installer artifact.
+
 Use containers for isolated compilation and dependency checks. Use QEMU for the
 installed OS, user services, paths, and recovery behavior. Neither reproduces a
 Deck's GPU, controller, power management, or game performance. Valve also distinguishes
@@ -71,9 +79,10 @@ Deck's GPU, controller, power management, or game performance. Valve also distin
 
 ## Before we call Steam Deck supported
 
-The remaining work is a complete custom Proton artifact, a recoverable installation
-that tolerates the real Steam checkpoint, and user-space packaging for the native
-GUI dependencies. After those pass in the VM, a physical Deck must establish:
+The remaining work is to qualify the custom Proton candidate as a trusted artifact,
+complete a recoverable installation that tolerates the real Steam checkpoint,
+and package the native GUI dependencies in user space. After those pass in the VM,
+a physical Deck must establish:
 
 - Desktop Mode Microsoft sign-in and KDE Wallet persistence.
 - Launch and clean shutdown in Gaming Mode.

@@ -10,6 +10,7 @@ historical material, not steps to execute.
 | --- | --- | --- |
 | **Historical maintainer custom setup** | [Original v0.2 wording](https://github.com/volcmen/forza-motorsport-linux/blob/bf12d7e7f22c8ebb910f68162af1caf0e00b0a5c/README.md) and [fresh-install findings](https://github.com/volcmen/forza-motorsport-linux/issues/7) | The existing custom FM setup worked on one desktop. The old statement does not establish that fresh bootstrap from the stock GE download works. |
 | **SteamOS 3.8.14 investigation, 2026-10-15** | [Installed QEMU guest and dependency checks](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/steamos-2026-10-15.md) | Read-only diagnostics and 15 behavior tests passed; released GUI applications have missing libraries. No Steam Deck gameplay or completed installation claim. |
+| **Custom Proton candidate, 2026-10-15** | [Source, SDK, artifact, and regression record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/custom-proton-build-2026-10-15.md) | Full build completed; 26 API checks passed in the SDK container and installed SteamOS guest. Fixes the reproduced async trace crash; artifact acceptance and gameplay remain pending. |
 | **v0.2.0 bundle** | [Build and download record](https://github.com/volcmen/forza-motorsport-linux/blob/07db4b4560db29d4d86fc81e36676315392a5077/evidence/bootstrap-build.md) | Reproducible compilation, public download verification, and the checks detailed in that record. Its pending-gameplay wording predates the later maintainer confirmation. |
 | **v0.1 / legacy-v0.1** | [Live validation, 2026-09-02](https://github.com/volcmen/forza-motorsport-linux/blob/07db4b4560db29d4d86fc81e36676315392a5077/evidence/v0.1-live-validation.md) | Two launches without reboot, online profile/content, controller navigation/driving/hotplug, AP702 absence, explicit Xbox Invite/Join with Windows, keyboard/controller picker input, and clean shutdown on one system. |
 | **Newer WineGDK/Xodus experiment** | [Historical verification](https://github.com/volcmen/forza-motorsport-linux/blob/bf12d7e7f22c8ebb910f68162af1caf0e00b0a5c/docs/verification.md#rejected-live-winegdkxodus-source-experiment) | Rejected live despite successful hermetic source tests. Not an installation alternative. |
@@ -83,8 +84,10 @@ new validation results.
 
 ## Security and maintenance
 
-Read the [security audit, 2026-09-05](https://github.com/volcmen/forza-motorsport-linux/blob/f6bf8168117651d686ab9771d247f9a3532de626/evidence/security-audit-2026-09-05.md)
-for the findings, fixes, reviewed scanner alerts, and limits of the review.
+Read the [maintenance and security review, 2026-10-15](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/security-audit-2026-10-15.md)
+for the contributor review, dependency CVEs, CodeQL changes, validation, and scope.
+The [security audit, 2026-09-05](https://github.com/volcmen/forza-motorsport-linux/blob/f6bf8168117651d686ab9771d247f9a3532de626/evidence/security-audit-2026-09-05.md)
+retains its original findings and evidence.
 The audit covers this repository and its Python dependencies; it does not certify
 downloaded Proton, Wine, Xodus, or Microsoft binaries as vulnerability-free.
 
