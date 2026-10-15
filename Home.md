@@ -6,15 +6,16 @@ services, and the fixes used to get Forza Motorsport running on Linux.
 
 **New here? [Check the installation status →](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)**
 
-Fresh v0.2.0 bootstrap is currently blocked by an incomplete stock Proton base
-and transaction/fingerprint issues. Preserve an existing working custom setup.
-[Steam Deck support is in development](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
+The experimental v0.3 preview packages a complete custom Proton tool with a
+recoverable installer and SteamOS GUI app. Controlled VM tests passed;
+[physical Steam Deck gameplay remains unverified](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
+Preserve an existing working setup. Fresh v0.2 bootstrap remains blocked.
 
 ## Is this for my system?
 
-The bootstrap targets **Arch Linux x86_64, native Steam, and the Steam edition
-of Forza Motorsport (AppID 2440510) in the primary Steam library**.
-Flatpak Steam and additional game libraries are not supported by the installer.
+The composed preview targets **Arch Linux or SteamOS x86_64, native Steam, and the
+Steam edition of Forza Motorsport (AppID 2440510)**. One unambiguous primary or
+additional game library is required. Flatpak Steam is unsupported.
 You'll need your own licensed Microsoft threading DLL; it is not included.
 
 The maintainer's **existing custom FM setup worked in-game on one desktop**.
@@ -38,8 +39,9 @@ see [what was tested](https://github.com/volcmen/forza-motorsport-linux/wiki/Evi
 
 ## What setup handles
 
-Bootstrap prepares a separate `GE-Proton11-3-FM`, checks the open-source bundle,
-and installs the reviewed controller and AP702 fixes with recovery records.
+The preview publishes a separate, complete `GE-Proton11-3-FM` with the controller
+and AP702 fixes already built in. Finish installs the private DLL and user
+integration without changing that tool, and keeps recovery records.
 You handle Steam's settings, the licensed DLL, Microsoft sign-in, and launching
 the game. Run setup as your regular user, without `sudo`.
 

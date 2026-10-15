@@ -15,9 +15,18 @@ open-source components; a separately supplied Microsoft threading runtime remain
 | `forza-linux` | Own one game's Xodus service lifecycle and enforce recovery checks |
 | `forza-doctor` | Check readiness without installing, patching, starting services, or signing in |
 
-The installable runtime profile is `legacy-v0.1`, including in the v0.2.0 bootstrap.
-A newer release of this installer does not mean it uses the rejected newer
-WineGDK/Xodus protocol pair. See [runtime versions](https://github.com/volcmen/forza-motorsport-linux/wiki/Evidence-and-history#runtime-versions).
+The composed preview uses `composed-preview-v1`: the same protocol generation,
+with the reviewed async fix and Xodus dependency/security changes. Its complete
+tool profile is `fm-composed-v1`. The older v0.2 bootstrap remains on `legacy-v0.1`;
+neither selects the rejected newer WineGDK/Xodus protocol experiment.
+See [runtime versions](https://github.com/volcmen/forza-motorsport-linux/wiki/Evidence-and-history#runtime-versions).
+
+Prepare verifies and publishes the complete immutable tool. Finish checks the
+prefix checkpoint and installs a version 3 user-only transaction. It never swaps
+Wine modules into the published tool. The launcher validates the parent plans and
+installed user files before starting a session. Rollback restores the recorded
+user changes and moves its unchanged public tool back into private recovery storage.
+The older known-build patcher described below is for legacy/manual installations.
 
 ## One game session
 

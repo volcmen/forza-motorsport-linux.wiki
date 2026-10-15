@@ -4,7 +4,10 @@ Start with the check for your situation. Run setup commands from the checkout
 used for installation:
 
 ```bash
-# Bootstrap incomplete, interrupted, or not yet installed:
+# Composed v0.3 preview:
+./setup composed status
+
+# Legacy bootstrap incomplete, interrupted, or not yet installed:
 ./setup bootstrap --check
 
 # Inspect an installed runtime transaction and readiness:
@@ -24,13 +27,15 @@ A `FAIL` in that check is not permission to patch an unknown build.
 | Symptom | Next step |
 | --- | --- |
 | Fresh bootstrap says the stock Proton base is incomplete | The v0.2 download lacks required custom Wine core fixes. See [installation status](https://github.com/volcmen/forza-motorsport-linux/wiki/Install) and [#7](https://github.com/volcmen/forza-motorsport-linux/issues/7). Do not bypass the artifact or patch hashes. |
-| SteamOS login app or overlay cannot load | The tested SteamOS 3.8.14 image lacks WebKitGTK 4.1 and libadwaita needed by the released GUI tools. See [Steam Deck](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck); disabling the read-only system is not the supported remedy. |
+| SteamOS login app or overlay cannot load | The old native GUI tools lack required libraries on SteamOS. The v0.3 preview supplies a pinned Flatpak app/runtime; follow [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install). Keep the OS read-only. |
+| Preview rejects the Flatpak app, runtime or overrides | Compare the installed commits and permissions with the release manifest. A different runtime needs requalification. Do not downgrade shared runtimes, override the check, or grant broad home/session-bus access. |
+| Overlay stops communicating after a game restart | Close and reopen the Flatpak while the new game/service session is active. Its socket bind mount retains the previous inode until restart. |
 | Fingerprint mismatch after Steam launched or Finish changed the tool | Preserve the tool and transaction records. [#8](https://github.com/volcmen/forza-motorsport-linux/issues/8) remains open; do not delete the journal, ignore executable files in the fingerprint, or accept a newly computed hash as trusted. |
 | Hang at the first splash screen after manually copying DLLs | Check for case-insensitive duplicate DLL names in the game directory. A contributor's resolved case had both `XGameRuntime.dll` and `xgameruntime.dll`. The read-only `./setup platform-check` detects such collisions. Preserve both files and compare them with the installation manifest before correcting anything. This is one observed cause, not a diagnosis for every hang. |
 | Bootstrap stopped at a Steam or DLL checkpoint | Complete the printed action, then resume from the same checkout and inputs. See [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install#3-start-bootstrap-and-follow-its-steam-checkpoint). |
-| Flatpak Steam or game in another library | This bootstrap layout is unsupported. Changing launch flags cannot fix its path assumptions. |
+| Flatpak Steam or game in another library | Flatpak Steam is unsupported. The composed preview supports one unambiguous additional native library; the legacy bootstrap targets only the primary library. |
 | Native library missing | Check the [required host libraries](https://github.com/volcmen/forza-motorsport-linux/wiki/Install#1-check-the-requirements); bootstrap does not install packages. |
-| AP702 HDD/SSD rejection | Bootstrap applies the reviewed fix. For a manual setup, inspect the exact-build mountmgr fallback. Do not add an SSD launch flag. |
+| AP702 HDD/SSD rejection | The composed tool already includes the reviewed storage change. For a legacy manual setup, inspect the exact-build mountmgr fallback. Do not patch the composed tool or add an SSD launch flag. |
 | Controller works elsewhere but not in Forza | Check Steam Input is disabled and the reviewed build is selected. For a manual setup, inspect the controller fallback. |
 | Secret Service or credential-store failure | Ensure KDE Wallet exposes `org.freedesktop.secrets` or has an activatable KDE provider in your user D-Bus session. Do not add a competing keyring daemon. |
 | Xodus service refuses a direct start | Expected: the service requires a launcher ownership token. Use the generated Steam launch options. |
@@ -68,7 +73,7 @@ attach the licensed DLL or credential store. The tools do not upload runtime log
 
 For native Steam layout and SteamOS prerequisite checks, current `main` also has
 `./setup platform-check --json`. Its output omits private library paths and never
-claims Steam Deck gameplay. An additional-library diagnostic pass does not make
-that layout supported by the mutating installer.
+claims Steam Deck gameplay. The composed preview also validates an unambiguous
+additional-library layout before making changes; the legacy installer does not.
 
 [Open a project issue](https://github.com/volcmen/forza-motorsport-linux/issues)

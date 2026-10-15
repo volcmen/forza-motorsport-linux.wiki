@@ -1,5 +1,33 @@
 [Home](https://github.com/volcmen/forza-motorsport-linux/wiki/Home) · [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install) · [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting)
 
+## Composed preview recovery
+
+For v0.3 preview transactions, use the same pinned checkout and `./setup composed status`.
+If Prepare was interrupted, retry the same `./setup composed prepare` command;
+already verified cache/stage data can be reused. If the archive is no longer
+available, rollback still uses the saved plans and durable helper.
+
+Stop Forza and the Xodus service before recovery. To undo this preview:
+
+```bash
+./setup composed rollback
+```
+
+Review the action and type `ROLLBACK`. Rollback restores/removes the user files
+and private DLL it recorded, and moves its unchanged published tool back into
+private recovery storage. It retains the prefix, archives, journals, and Flatpak
+app/runtime; it never recursively deletes the public compatibility-tool path.
+If any recorded ownership, identity, hash, or mode changed, it stops for inspection.
+
+A partially installed runtime child must be rolled back before a new attempt.
+After successful rollback, use `./setup composed prepare` again only in an otherwise
+clean test setup. Do not apply legacy `./setup rollback` or patch commands to the
+composed transaction. Do not move/delete recovery records to force a live installation.
+
+The following sections describe legacy recovery and remain relevant to existing
+v0.1/v0.2 installations.
+
+
 **Keep journals and backups.** They let the tools distinguish your original
 files from installed files and recover interrupted changes. Close Forza before
 installation or recovery changes. Commands run from your original setup checkout.

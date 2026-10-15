@@ -2,6 +2,10 @@
 
 ## Launch through Steam
 
+For v0.3 preview, complete [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)
+first. The checks below are remaining acceptance work, not completed preview
+gameplay results. Steam Deck controller/Gaming Mode behavior needs device testing.
+
 After installation, run this from your setup checkout:
 
 ```bash
@@ -9,8 +13,9 @@ After installation, run this from your setup checkout:
 ```
 
 Paste the printed line into **Forza Motorsport → Properties → General → Launch
-Options**. Under **Compatibility**, select `GE-Proton11-3-FM`. Keep Steam Input
-disabled for the tested physical-controller path.
+Options**. Under **Compatibility**, select `GE-Proton11-3-FM`. Steam Input was
+disabled for the historical desktop physical-controller test; that setting has
+not been validated for the Deck's integrated controls.
 
 Launch Forza from Steam. The launcher starts Xodus for this game session and
 cleans up its owned service when the game exits. Do not start or enable
@@ -29,6 +34,11 @@ Explicit Invite and Join with a Windows friend, including keyboard and controlle
 navigation, passed the [v0.1 live matrix](https://github.com/volcmen/forza-motorsport-linux/wiki/Evidence-and-history#what-was-tested).
 **Incoming invite notifications are not supported.** Open the picker yourself;
 a missing notification is not evidence that installation failed.
+
+On SteamOS, launch the preview overlay while the game/service is active with
+`flatpak run io.github.volcmen.ForzaXodus overlay`. Close and reopen it after a
+service restart so it binds the current socket. This UI path has only been
+checked without an account in the VM; actual Invite/Join remains to be tested.
 
 ## Verify your first session
 
@@ -54,4 +64,5 @@ one part of the checklist, not proof of online play or clean account behavior.
 
 If a step fails, record the symptom and go to [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting).
 A passing doctor or build test cannot fill in an untested checkbox. The lower-level
-runtime acceptance command is documented in [Advanced setup](https://github.com/volcmen/forza-motorsport-linux/wiki/Advanced-setup#accept-or-restore).
+legacy runtime acceptance command is documented in [Advanced setup](https://github.com/volcmen/forza-motorsport-linux/wiki/Advanced-setup#accept-or-restore);
+do not substitute it for composed-preview status or recovery.

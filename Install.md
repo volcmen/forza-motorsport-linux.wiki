@@ -1,28 +1,143 @@
-[Home](https://github.com/volcmen/forza-motorsport-linux/wiki/Home) · **Install → [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify)** · [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting) · [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
+[Home](https://github.com/volcmen/forza-motorsport-linux/wiki/Home) · [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify) · [Steam Deck](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck) · [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
 
-**Fresh v0.2.0 installation is currently blocked.** The downloaded stock
-GE-Proton11-3 archive lacks required Forza Wine core fixes. The maintainer's
-historical working custom build does not prove this fresh-download path works.
-See [#7](https://github.com/volcmen/forza-motorsport-linux/issues/7) and
-[#8](https://github.com/volcmen/forza-motorsport-linux/issues/8).
+# Experimental composed preview
 
-Current `main` stops a fresh Prepare before downloading this known incomplete
-base. The old `v0.2.0` tag does not contain that protection. Contributor fixes in
-[PR #9](https://github.com/volcmen/forza-motorsport-linux/pull/9) repair specific
-extraction, retry, and runtime-mode defects; a complete custom Proton artifact
-and the whole-tree fingerprint problem still need work. Do not change accepted
-hashes, remove journals, or use an unreviewed binary mirror to force installation.
+**v0.3.0-preview.1 is for controlled testing. Physical Steam Deck gameplay and a
+real account/game installation have not been validated.** It packages a complete
+custom Proton tool and separates user integration from that tool's immutable
+payload. [Evidence and limits](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
 
-Already playing successfully? Keep your current tool and recovery records.
-For inspection, use `./setup status` and your installed `forza-doctor`. For an
-interrupted bootstrap, start with [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery).
-The [advanced workflow](https://github.com/volcmen/forza-motorsport-linux/wiki/Advanced-setup)
-still requires its exact reviewed local builds; it does not manufacture a missing
-custom Proton tool.
+Use a fresh test environment. If you already play successfully, keep your current
+tool and recovery records. This preview refuses an existing managed tool, user
+payload, or unfinished legacy transaction; it does not migrate an installed v0.2
+setup. The old v0.2 fresh-download path remains blocked because stock GE lacks the
+required Wine changes. The old Xodus binaries also predate the
+[dependency security fixes](https://github.com/volcmen/xodus/blob/850ec9477e00117960ca09ad38c6154acc56c16d/SECURITY-DEPENDENCIES.md).
 
-**Steam Deck / SteamOS:** read the [current support status](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
-The new read-only `./setup platform-check` works without `uv`; it does not install
-components or certify gameplay.
+## 1. Check prerequisites
+
+- Arch Linux or SteamOS x86_64, native Steam, Python 3.11+, and a working user systemd session.
+- Your licensed Steam edition of Forza Motorsport, AppID `2440510`, installed in one identifiable library. Additional libraries are recognized; actual microSD hot-removal is untested.
+- Your own licensed Microsoft threading DLL at an absolute path. No Microsoft binaries are distributed.
+- Space for the game plus at least 12 GiB free in your home and 8 GiB in the Steam root during staging. Recovery copies remain after rollback.
+- KDE Wallet or another existing Secret Service provider. On SteamOS use the existing KWallet interface; keep the OS read-only.
+
+In Desktop Mode, open Konsole. Run as your normal desktop user, without `sudo`:
+
+```bash
+git clone --branch v0.3.0-preview.1 --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-preview
+cd forza-preview
+./setup platform-check
+```
+
+The diagnostic may report native GUI libraries missing on SteamOS. The Flatpak
+below supplies those GUI libraries. Resolve an ambiguous game/prefix layout,
+missing native service libraries, or duplicate DLL filenames before proceeding.
+Do not delete game DLLs just because a diagnostic reports case collisions.
+
+## 2. Download and verify the preview inputs
+
+Download these three assets from the [preview release](https://github.com/volcmen/forza-motorsport-linux/releases/tag/v0.3.0-preview.1)
+into a new directory. Keep the checkout and inputs for recovery:
+
+```bash
+mkdir artifacts
+cd artifacts
+release=https://github.com/volcmen/forza-motorsport-linux/releases/download/v0.3.0-preview.1
+for asset in GE-Proton11-3-FM-composed-preview.tar.gz forza-composed-user-bundle-v1.tar.zst forza-xodus-preview.flatpak; do
+  curl --fail --location --retry 3 --proto '=https' --tlsv1.2 --output "$asset" "$release/$asset" || exit
+done
+sha256sum --check <<'SHA256'
+59792b23cfc40474764c379c4c91c255781afe8fc949f5aa614b012034784b76  GE-Proton11-3-FM-composed-preview.tar.gz
+54a74fb48fccb3e6eb16cb83ff79962068f8a47cec95b9ccad8f26955a596f73  forza-composed-user-bundle-v1.tar.zst
+a6c6257f4334ae65425371427f71141d46d4e13a2315e1337d0671fb67aaca61  forza-xodus-preview.flatpak
+SHA256
+```
+
+Stop if any checksum fails. After all three pass:
+
+```bash
+tar --zstd -xf forza-composed-user-bundle-v1.tar.zst
+cd ..
+```
+
+Do not extract the Proton archive yourself; Prepare verifies and stages it.
+Source archives and build provenance are available on the same release.
+
+## 3. Install the SteamOS login and overlay app
+
+On SteamOS, use the existing Flathub remote from Discover:
+
+```bash
+flatpak install --user flathub org.gnome.Platform/x86_64/50
+flatpak install --user artifacts/forza-xodus-preview.flatpak
+```
+
+The preview checks the exact app and tested runtime commits. If a newer runtime
+is installed, stop and report the version; do not downgrade a runtime or edit the
+trusted hashes just to satisfy the installer. Review the app's permissions:
+network, graphics, input devices, the existing Secret Service, and Xodus's socket.
+Do not add broad home/session-bus overrides.
+
+Arch users may use the native applications with the matching GTK 4.22,
+libadwaita 1.9, SDL3 and WebKitGTK 4.1 libraries. The tested SteamOS path uses the
+Flatpak for the GUI and a native user service for Xodus.
+
+## 4. Prepare the complete tool
+
+```bash
+./setup composed plan --tool-archive "$PWD/artifacts/GE-Proton11-3-FM-composed-preview.tar.gz" --bundle-root "$PWD/artifacts/forza-composed-user-bundle-v1"
+./setup composed prepare --tool-archive "$PWD/artifacts/GE-Proton11-3-FM-composed-preview.tar.gz" --bundle-root "$PWD/artifacts/forza-composed-user-bundle-v1"
+```
+
+Read the plan and type its exact SHA-256 when prompted. Prepare independently
+copies and publishes the reviewed tool as `GE-Proton11-3-FM`. It does not edit
+Steam settings or launch the game. Full payload verification can take several minutes.
+
+Restart Steam. Select **Forza Motorsport → Properties → Compatibility →
+GE-Proton11-3-FM**. Save any existing launch options, leave them empty for this
+checkpoint, start the game once to create the prefix, and stop it. A splash
+failure at this stage is not proof of a complete installation.
+
+## 5. Finish, authenticate, then attempt the game
+
+Replace the example path with your private licensed DLL:
+
+```bash
+./setup composed plan --threading-dll /absolute/private/path/xgameruntime.dll
+./setup composed finish --threading-dll /absolute/private/path/xgameruntime.dll
+./setup composed status
+```
+
+Finish verifies the prefix's custom Wine modules, installs only the private
+threading DLL and user integration, runs Doctor, and rechecks the whole tool.
+`READY_TO_ATTEMPT` means those installer checks passed. It is not a gameplay or
+account-success result. Keep the exact checkout; recovery plans bind their inputs.
+
+On SteamOS, open Microsoft sign-in with:
+
+```bash
+flatpak run io.github.volcmen.ForzaXodus login
+```
+
+Complete any wallet unlock and sign-in yourself. Use `xodus-cli login` from the
+installed native path on a suitable Arch desktop. Do not post authentication logs
+or tokens. Apply the exact Steam launch options printed by Finish; print them again
+with `./scripts/print-steam-options`. Then follow [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify).
+
+For the SteamOS overlay, start it while the game/Xodus service is running:
+
+```bash
+flatpak run io.github.volcmen.ForzaXodus overlay
+```
+
+Close and reopen the overlay after restarting the game/service: its socket bind
+mount refers to the earlier socket until the Flatpak restarts. Incoming invite
+notifications, Gaming Mode integration, and physical controller behavior are
+not validated by this preview.
+
+If a step fails, stop and read [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery).
+Never remove a journal, bypass a hash, or use legacy patch commands on the composed tool.
 
 <details>
 <summary>Historical v0.2.0 workflow and checkpoint reference — not a fresh-install recommendation</summary>

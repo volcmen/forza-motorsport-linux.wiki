@@ -1,97 +1,89 @@
-[Home](https://github.com/volcmen/forza-motorsport-linux/wiki/Home) · [Install status](https://github.com/volcmen/forza-motorsport-linux/wiki/Install) · [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting) · [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
+[Home](https://github.com/volcmen/forza-motorsport-linux/wiki/Home) · [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install) · [Troubleshooting](https://github.com/volcmen/forza-motorsport-linux/wiki/Troubleshooting) · [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
 
 # Steam Deck and SteamOS
 
-**Support is in development. There is no validated Steam Deck installation or gameplay result yet.**
-The current work provides safe prerequisite diagnostics and an installed SteamOS
-VM test environment. It also identifies blockers that must be fixed before an
-installation guide can be recommended.
+**The v0.3.0-preview.1 installer and runtime passed controlled SteamOS VM tests.
+Physical Steam Deck gameplay is not yet validated.** The preview supplies a
+complete custom Proton tool, a separate user bundle, and a Flatpak login/overlay
+app. SteamOS stays read-only. Use [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)
+for the exact preview steps and [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
+to undo them. Preserve an existing working setup; use a fresh test environment.
 
-## Check your system without installing anything
+## Check your system first
 
-In Desktop Mode, open Konsole and use a separate checkout of current `main`:
+In Desktop Mode, open Konsole and run as your normal user:
 
 ```bash
-git clone https://github.com/volcmen/forza-motorsport-linux.git forza-readiness
+git clone --branch v0.3.0-preview.1 --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-readiness
 cd forza-readiness
 ./setup platform-check
 ```
 
-Run as your normal user. This command needs the system's Python 3.11 or newer;
-it does not require `uv`, `sudo`, a container, or system package changes. Start
-native Steam first so its library metadata exists. If you have not installed
-the game, the report will say so; buying or downloading it solely for this
-diagnostic is unnecessary.
+This read-only command needs Python 3.11 or newer, without `uv`, `sudo`, or system
+package changes. Start native Steam first so its library metadata exists. It
+reports dependencies, user services, Secret Service, game/prefix candidates,
+space, and DLL names that collide by case. It recognizes an additional library,
+including mounted microSD metadata, without proving physical storage behavior.
+It never creates a prefix, copies/deletes DLLs, selects an ambiguous installation,
+or uploads results. `./setup platform-check --json` omits private library paths.
 
-The check reports native dependencies, your user systemd session, the current
-Secret Service owner, Forza's library and prefix candidates, free space, and
-DLL filenames that differ only by case. Additional libraries, including a mounted
-microSD library, can be inspected. It does not change Steam settings, create a
-prefix, copy DLLs, delete duplicates, or select an ambiguous installation.
+Native GUI dependency warnings on SteamOS are expected before installing the
+preview Flatpak. Missing native service libraries and ambiguous layouts still
+need resolution. A passing diagnostic establishes prerequisites, not gameplay.
 
-For a report you can inspect before sharing:
+## What passed in QEMU
 
-```bash
-./setup platform-check --json
-```
+The disposable guest used Valve's installed SteamOS 3.8.14 image, KDE Plasma X11,
+an ordinary user session, and software graphics. The game metadata and private
+threading DLL were synthetic; the prefix was created with the actual packaged
+Proton launcher. There was no authenticated Steam game launch or Microsoft account.
 
-`FAIL` means a prerequisite is missing or a layout is ambiguous. Exit status zero
-means no diagnostic failed; warnings can remain. Neither result certifies an
-installation or gameplay. Private library paths are omitted and nothing is uploaded.
-
-## What currently blocks installation
-
-| Blocker | What it means |
+| Check | Observed result |
 | --- | --- |
-| Incomplete fresh Proton download | Stock GE-Proton11-3 lacks the custom Forza Wine core fixes. Current `main` stops this fresh path before downloading. See [#7](https://github.com/volcmen/forza-motorsport-linux/issues/7). |
-| Prepare/Finish fingerprint design | Steam and later install stages can change files in the prepared tool. Specific retry fixes are merged, but the broader workflow still needs repair. See [#8](https://github.com/volcmen/forza-motorsport-linux/issues/8). |
-| Missing native GUI libraries | On the tested SteamOS 3.8.14 image, the released Xodus login app lacks WebKitGTK 4.1 and the overlay lacks libadwaita. The service's libraries resolve, which does not establish login/UI support. |
-| Installer path assumptions | The mutating installer still targets native Steam's primary library on Arch. Diagnostic discovery of another library does not authorize installation there. |
+| Prepare → Finish → status | Complete tool verified and published; user-only integration reached `READY_TO_ATTEMPT`; full tool remained unchanged. |
+| Doctor | Installation and prerequisite checks passed; disk space warned below 100 GiB. |
+| Actual installed runtime | 26 Wine API checks passed with one optional invite-relay skip; 18 storage checks passed through the installed launcher and native service. |
+| Login app | Microsoft sign-in page rendered from the new Flatpak. Account/token persistence was not exercised. |
+| Overlay | Rendered the waiting/empty state with the native service. No invitations or physical controller were tested. |
+| Recovery | Rollback removed recorded user files and the public tool, retained prefix/recovery copies and Flatpak, and left SteamOS read-only. |
 
-Keep SteamOS read-only mode enabled. A supported solution must package the native
-applications for the tested SteamOS environment without relying on mutable system
-package changes. Do not add a second credential daemon alongside KDE Wallet,
-alter trusted hashes, or use unreviewed mirrors to force installation.
+The [dated validation record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/composed-preview-validation-2026-10-15.md)
+and [build/source record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/composed-preview-build-2026-10-15.md)
+identify exact inputs, revisions, checks, and limits.
 
-## What virtualization can establish
-
-We installed Valve's SteamOS 3.8.14 recovery image onto a new QEMU/KVM virtual
-disk and tested as the unprivileged `deck` user. The system's read-only property
-remained enabled. The diagnostic ran from a read-only share, its 15 behavior tests
-passed, and the actual released native binaries exposed the missing GUI libraries.
-This was a headless installed-system test with serial access, not a completed
-graphical Steam onboarding or Forza installation. See the
-[dated evidence](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/steamos-2026-10-15.md)
-for the image hashes, versions, setup, and limits.
-
-A complete custom Proton test build has since passed **26 Wine API regression
-checks in the installed SteamOS guest**, with the optional invite-relay test
-skipped. It also fixes a reproduced crash when async tracing is enabled. The test
-used a fresh prefix and raw Wine; Steam onboarding, account sign-in, and the game
-were not involved. The [build record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/custom-proton-build-2026-10-15.md)
-identifies the candidate and remaining acceptance work. It is not yet a published
-or trusted installer artifact.
-
-Use containers for isolated compilation and dependency checks. Use QEMU for the
-installed OS, user services, paths, and recovery behavior. Neither reproduces a
-Deck's GPU, controller, power management, or game performance. Valve also distinguishes
+Containers were useful for pinned, isolated compilation and dependency tests.
+QEMU was useful for installed-OS dependencies, desktop applications, user services,
+paths, and recovery. Neither reproduces a Deck's GPU, controller, power management,
+or game performance. Valve also distinguishes
 [VM-based development from device validation](https://partner.steamgames.com/doc/steamhardware/steamdeck/faq?l=english).
 
-## Before we call Steam Deck supported
+## Preview limitations
 
-The remaining work is to qualify the custom Proton candidate as a trusted artifact,
-complete a recoverable installation that tolerates the real Steam checkpoint,
-and package the native GUI dependencies in user space. After those pass in the VM,
-a physical Deck must establish:
+- Use native Steam. Flatpak Steam is unsupported. Additional libraries must resolve
+  to one unambiguous game and prefix; do not unplug storage during a transaction.
+- The app and GNOME 50 runtime commits are pinned. A runtime update requires
+  requalification; do not downgrade another app's runtime or change trust hashes.
+- The GUI uses the existing Secret Service/KDE Wallet. Do not add a competing
+  credential daemon or disable SteamOS read-only mode.
+- The overlay needs input-device permission for its current SDL listener. That
+  permission covers more than a gamepad; the Xodus socket also permits protocol
+  requests despite its read-only mount.
+- Start the overlay while the game/service is running. **Close and reopen it after
+  each service restart**: the old Flatpak retains the earlier socket inode.
+- `READY_TO_ATTEMPT` is an installer result. Incoming invite notifications remain
+  unsupported; explicit Invite/Join needs a real account/game test.
 
-- Desktop Mode Microsoft sign-in and KDE Wallet persistence.
-- Launch and clean shutdown in Gaming Mode.
-- Controller navigation, driving, and Steam Input behavior.
-- Internal storage and actual microSD placement/removal behavior.
-- Suspend/resume, graphics stability, and measured game performance.
-- The ordinary [first-session and Invite/Join checks](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify).
+## What a physical Deck still needs to establish
 
-Reports should identify the SteamOS version, Deck model, storage location, selected
-Proton build, and exact step attempted. A startup screenshot or successful VM test
-alone is insufficient evidence of gameplay. Never attach licensed Microsoft DLLs,
-credentials, account identifiers, or unredacted authentication logs.
+1. Real Steam prefix creation and game handoff with the selected preview tool.
+2. Microsoft sign-in, wallet unlock/cancellation, saved credentials and refresh.
+3. Two successful launches, online content, and clean exit in Gaming Mode.
+4. Controller navigation/driving, Steam Input behavior, and the overlay controls.
+5. Internal storage and actual microSD installation/removal behavior.
+6. Suspend/resume, graphics stability, measured performance, and explicit Invite/Join.
+
+Use the [first-session checklist](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify)
+and record the SteamOS version, Deck model, storage location, exact release, and
+steps actually attempted. Do not attach licensed DLLs, credentials, account
+identifiers, or unredacted authentication logs. A startup screenshot alone does
+not establish gameplay.
