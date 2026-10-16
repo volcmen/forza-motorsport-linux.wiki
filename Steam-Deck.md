@@ -3,8 +3,9 @@
 # Steam Deck and SteamOS
 
 **The v0.3.0-preview.1 installer and runtime passed controlled SteamOS VM tests.
-Real Microsoft sign-in and repeat game-menu/profile loading subsequently passed
-with a scoped Venus presentation workaround. Benchmark loading remains unresolved.
+Real Microsoft sign-in, repeat menu/profile loading, and a short Free Play drive
+with normal exit subsequently passed with a scoped Venus presentation workaround.
+Hakone benchmark loading remains unresolved.
 Physical Steam Deck gameplay is not yet validated.** The preview supplies a
 complete custom Proton tool, a separate user bundle, and a Flatpak login/overlay
 app. SteamOS stays read-only. Use [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)
@@ -88,8 +89,16 @@ player profile and settings. A second launch repeated the menu/profile result
 without another account login. The first benchmark attempt stalled while loading
 Hakone. A restart with Low quality and ray tracing Off also stalled; a further
 `nodxr` comparison reached a black screen without a benchmark result, so that
-extra flag was removed. Reaching the menu does not establish driving or benchmark
-performance.
+extra flag was removed.
+
+A later Free Play session, with Low/Off and the presentation workaround retained,
+loaded Brands Hatch Indy Circuit in the owned 2017 Acura NSX. Keyboard throttle,
+steering, and brake/reverse changed the car's speed, direction, and position.
+Quit Race returned through the menus, and Exit to Desktop returned normally to
+Steam with no game or owned Xodus service process remaining. The selected lap
+was not completed. This limited driving result does not resolve the separate
+Hakone benchmark failure; long-session stability and measured performance remain
+unverified.
 
 For the **tested Venus VM only**, prepend this assignment to the existing Forza
 Steam launch options, keeping the required launcher and other options intact:

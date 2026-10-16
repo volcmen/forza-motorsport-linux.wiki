@@ -3,9 +3,10 @@
 # Experimental composed preview
 
 **v0.3.0-preview.1 is for controlled testing. A real account/game installation
-reached the menu and player profile in a SteamOS Venus VM with a scoped workaround;
-the VM benchmark still stalls during loading, and physical Steam Deck gameplay
-remains unverified.** It packages a complete
+passed repeat menu/profile loading and a short Free Play drive with normal exit
+in a SteamOS Venus VM with a scoped workaround. The Hakone benchmark still stalls;
+a completed race, measured performance, and physical Steam Deck gameplay remain
+unverified.** It packages a complete
 custom Proton tool and separates user integration from that tool's immutable
 payload. [Evidence and limits](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
 
