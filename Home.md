@@ -7,8 +7,9 @@ services, and the fixes used to get Forza Motorsport running on Linux.
 **New here? [Check the installation status →](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)**
 
 The experimental v0.3 preview packages a complete custom Proton tool with a
-recoverable installer and SteamOS GUI app. Controlled VM tests passed;
-[physical Steam Deck gameplay remains unverified](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
+recoverable installer and SteamOS GUI app. Controlled VM tests passed, and a
+Venus workaround reached the real game's menu/profile on repeat launches.
+[The VM benchmark still stalls during loading; physical Deck gameplay is unverified](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
 Preserve an existing working setup. Fresh v0.2 bootstrap remains blocked.
 
 ## Is this for my system?

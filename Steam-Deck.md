@@ -3,8 +3,9 @@
 # Steam Deck and SteamOS
 
 **The v0.3.0-preview.1 installer and runtime passed controlled SteamOS VM tests.
-Real Microsoft sign-in later succeeded, but Forza remained at a white window
-before its menu. Physical Steam Deck gameplay is not yet validated.** The preview supplies a
+Real Microsoft sign-in and repeat game-menu/profile loading subsequently passed
+with a scoped Venus presentation workaround. Benchmark loading remains unresolved.
+Physical Steam Deck gameplay is not yet validated.** The preview supplies a
 complete custom Proton tool, a separate user bundle, and a Flatpak login/overlay
 app. SteamOS stays read-only. Use [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)
 for the exact preview steps and [Recovery](https://github.com/volcmen/forza-motorsport-linux/wiki/Recovery)
@@ -59,7 +60,7 @@ identify exact inputs, revisions, checks, and limits.
 
 ## Later real-account and game test
 
-The [real-account follow-up](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/steamos-real-account-test-2026-10-15.md)
+The [October 15 real-account follow-up](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/steamos-real-account-test-2026-10-15.md)
 used the licensed Steam game, actual threading DLL, an authenticated Steam client,
 and Venus graphics in an isolated SteamOS VM. Microsoft password/MFA sign-in
 completed; its wallet records survived a full VM reboot. The real game created
@@ -72,6 +73,36 @@ controlled fsync comparison also did not resolve the blocker; diagnostic overrid
 were removed afterward. Basic Direct3D 12 readback and presentation worked in a
 separate scratch test, but swap-chain cleanup still timed out. The dated report
 records the observed callbacks, wait samples, controls and limits.
+
+## Venus presentation follow-up, October 16
+
+The [new test record](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/steamos-venus-presentation-test-2026-10-16.md)
+isolated the scratch probe's cleanup hang to a present-wait path. Disabling both
+v1 and v2 present-id/wait extensions let the probe complete rendering, readback,
+every cleanup step, and normal process exit. Disabling only v2 still timed out;
+the earlier v1-only comparison had left v2 enabled.
+
+With the same override, the licensed game passed its white window, optimized
+shaders, displayed the title screen and Welcome Center, and loaded the existing
+player profile and settings. A second launch repeated the menu/profile result
+without another account login. The first benchmark attempt stalled while loading
+Hakone. A restart with Low quality and ray tracing Off also stalled; a further
+`nodxr` comparison reached a black screen without a benchmark result, so that
+extra flag was removed. Reaching the menu does not establish driving or benchmark
+performance.
+
+For the **tested Venus VM only**, prepend this assignment to the existing Forza
+Steam launch options, keeping the required launcher and other options intact:
+
+```text
+VKD3D_DISABLE_EXTENSIONS=VK_KHR_present_id,VK_KHR_present_wait,VK_KHR_present_id2,VK_KHR_present_wait2
+```
+
+Remove that assignment to undo the change. Do not replace managed Proton or
+launcher files. This is an experimental diagnostic workaround for the recorded
+virtual graphics stack; it is not a recommended default on physical Deck/AMD
+hardware. See the dated record for exact builds, controlled comparisons, and
+remaining limits.
 
 ### Wallet activation after reboot
 

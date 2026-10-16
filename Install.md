@@ -2,8 +2,10 @@
 
 # Experimental composed preview
 
-**v0.3.0-preview.1 is for controlled testing. Physical Steam Deck gameplay and a
-real account/game installation have not been validated.** It packages a complete
+**v0.3.0-preview.1 is for controlled testing. A real account/game installation
+reached the menu and player profile in a SteamOS Venus VM with a scoped workaround;
+the VM benchmark still stalls during loading, and physical Steam Deck gameplay
+remains unverified.** It packages a complete
 custom Proton tool and separates user integration from that tool's immutable
 payload. [Evidence and limits](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
 
