@@ -82,7 +82,8 @@ just verify
 
 The gate runs Python and shell behavior tests, unit syntax verification,
 ShellCheck, shfmt, Ruff, REUSE licensing, publication/privacy policy, and whitespace
-checks. See [the checked-in gate](https://github.com/volcmen/forza-motorsport-linux/blob/f6bf8168117651d686ab9771d247f9a3532de626/justfile) and [CI setup](https://github.com/volcmen/forza-motorsport-linux/blob/f6bf8168117651d686ab9771d247f9a3532de626/.github/workflows/verify.yml)
+checks. Use shfmt **3.14.0**, matching CI's checksum-verified release. See
+[the checked-in gate](https://github.com/volcmen/forza-motorsport-linux/blob/main/justfile) and [CI setup](https://github.com/volcmen/forza-motorsport-linux/blob/main/.github/workflows/verify.yml)
 for its host-tool requirements. These tests use synthetic or temporary roots;
 they do not prove gameplay, account sign-in, networking, or invite delivery.
 
@@ -95,6 +96,10 @@ evidence authoritative for exact identities. Do not rewrite old observations as
 new validation results.
 
 ## Security and maintenance
+
+The [community feedback review, 2026-10-17](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/community-feedback-2026-10-17.md)
+records the live Reddit replies, GitHub reports, upstream threading comparison,
+preview-aware diagnostics, game-filesystem space correction, and formatter fix.
 
 Read the [maintenance and security review, 2026-10-15](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/security-audit-2026-10-15.md)
 for the contributor review, dependency CVEs, CodeQL changes, validation, and scope.

@@ -19,7 +19,7 @@ required Wine changes. The old Xodus binaries also predate the
 
 ## 1. Check prerequisites
 
-- Arch Linux or SteamOS x86_64, native Steam, Python 3.11+, and a working user systemd session.
+- Arch Linux or SteamOS x86_64, native Steam, Python 3.11+, Flatpak, and a working user systemd session.
 - Your licensed Steam edition of Forza Motorsport, AppID `2440510`, installed in one identifiable library. Additional libraries are recognized; actual microSD hot-removal is untested.
 - Your own licensed Microsoft threading DLL at an absolute path. No Microsoft binaries are distributed.
 - Space for the game plus at least 12 GiB free in your home and 8 GiB in the Steam root during staging. Recovery copies remain after rollback.
@@ -33,10 +33,22 @@ cd forza-preview
 ./setup platform-check
 ```
 
-The diagnostic may report native GUI libraries missing on SteamOS. The Flatpak
-below supplies those GUI libraries. Resolve an ambiguous game/prefix layout,
+This tagged diagnostic uses the older native prerequisites and can report GUI
+libraries missing on SteamOS. The Flatpak below supplies those GUI libraries.
+For the current preview-aware, read-only diagnostic, use the separate
+[readiness checkout](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck#check-your-system-first).
+Resolve an ambiguous game/prefix layout,
 missing native service libraries, or duplicate DLL filenames before proceeding.
 Do not delete game DLLs just because a diagnostic reports case collisions.
+
+### Microsoft threading DLL
+
+The published preview still requires your licensed DLL. Upstream has improved
+its builtin XThreading implementation and added tests, but those tests use a
+different runtime tree and Windows; they do not establish DLL-free Forza behavior
+with this preview. Its recorded game sessions used the Microsoft DLL. Read the
+[source comparison](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/community-feedback-2026-10-17.md#threading-suggestion-what-the-source-establishes)
+before changing runtime components. The DLL is not included in any download.
 
 ## 2. Download and verify the preview inputs
 

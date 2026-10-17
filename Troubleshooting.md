@@ -28,6 +28,8 @@ A `FAIL` in that check is not permission to patch an unknown build.
 | --- | --- |
 | Fresh bootstrap says the stock Proton base is incomplete | The v0.2 download lacks required custom Wine core fixes. See [installation status](https://github.com/volcmen/forza-motorsport-linux/wiki/Install) and [#7](https://github.com/volcmen/forza-motorsport-linux/issues/7). Do not bypass the artifact or patch hashes. |
 | SteamOS login app or overlay cannot load | The old native GUI tools lack required libraries on SteamOS. The v0.3 preview supplies a pinned Flatpak app/runtime; follow [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install). Keep the OS read-only. |
+| Readiness reports native GTK/WebKit/SDL missing for the preview | Use the [current read-only diagnostic](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck#check-your-system-first); its default composed profile checks the native service and Flatpak prerequisites. The tagged diagnostic predates this correction. |
+| Doctor reports low space despite a separate game disk | Current Doctor checks the recorded game directory for composed installs and `steamapps` for legacy bind mounts. For existing installs, run `./setup platform-check --profile legacy` from a current diagnostic checkout to inspect the actual game filesystem; preserve managed installed scripts and recovery records. |
 | Preview rejects the Flatpak app, runtime or overrides | Compare the installed commits and permissions with the release manifest. A different runtime needs requalification. Do not downgrade shared runtimes, override the check, or grant broad home/session-bus access. |
 | Overlay stops communicating after a game restart | Close and reopen the Flatpak while the new game/service session is active. Its socket bind mount retains the previous inode until restart. |
 | Fingerprint mismatch after Steam launched or Finish changed the tool | Preserve the tool and transaction records. [#8](https://github.com/volcmen/forza-motorsport-linux/issues/8) remains open; do not delete the journal, ignore executable files in the fingerprint, or accept a newly computed hash as trusted. |
@@ -72,7 +74,8 @@ authorization data, proof keys, invite/activation data, and private paths. Never
 attach the licensed DLL or credential store. The tools do not upload runtime logs.
 
 For native Steam layout and SteamOS prerequisite checks, current `main` also has
-`./setup platform-check --json`. Its output omits private library paths and never
+`./setup platform-check --json`. It defaults to composed-preview prerequisites;
+use `--profile legacy` for native v0.2 prerequisites. Its output omits private library paths and never
 claims Steam Deck gameplay. The composed preview also validates an unambiguous
 additional-library layout before making changes; the legacy installer does not.
 

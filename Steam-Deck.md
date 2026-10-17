@@ -17,12 +17,14 @@ to undo them. Preserve an existing working setup; use a fresh test environment.
 In Desktop Mode, open Konsole and run as your normal user:
 
 ```bash
-git clone --branch v0.3.0-preview.1 --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-readiness
+git clone --branch main --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-readiness
 cd forza-readiness
 ./setup platform-check
 ```
 
-This read-only command needs Python 3.11 or newer, without `uv`, `sudo`, or system
+This separate checkout provides current diagnostics; keep the tagged installation
+checkout and recovery inputs described in [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install).
+The read-only command needs Python 3.11 or newer, without `uv`, `sudo`, or system
 package changes. Start native Steam first so its library metadata exists. It
 reports dependencies, user services, Secret Service, game/prefix candidates,
 space, and DLL names that collide by case. It recognizes an additional library,
@@ -35,9 +37,18 @@ game directory and reports free space on its filesystem. This catches a game
 folder mounted separately from the library root. It performs no write probe and
 does not change permissions. The tagged preview predates these extra checks.
 
-Native GUI dependency warnings on SteamOS are expected before installing the
-preview Flatpak. Missing native service libraries and ambiguous layouts still
-need resolution. A passing diagnostic establishes prerequisites, not gameplay.
+Current diagnostics default to the composed preview: native service libraries
+and the `flatpak` command are required; GTK, WebKit and SDL for the GUI come from
+the preview Flatpak. The diagnostic does not verify an installed app or runtime;
+composed Finish checks their exact commits and permissions. Missing native
+service libraries and ambiguous layouts still need resolution.
+
+For an older native v0.2 setup, run `./setup platform-check --profile legacy` from
+this diagnostic checkout. That profile retains native GUI checks and the blocked
+fresh-bootstrap warning. The tagged preview predates profile selection and still
+uses the old native checks. A passing diagnostic establishes prerequisites,
+not gameplay. See the [feedback review](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/community-feedback-2026-10-17.md)
+for the contributor reports and validation behind these corrections.
 
 ## Earlier controlled qualification
 
