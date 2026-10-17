@@ -24,6 +24,20 @@ After successful rollback, use `./setup composed prepare` again only in an other
 clean test setup. Do not apply legacy `./setup rollback` or patch commands to the
 composed transaction. Do not move/delete recovery records to force a live installation.
 
+### Game filesystem changed after installation
+
+Preview 2 can roll back when the game directory has a different device/inode at
+the same path, for example after replacing a bind mount. Recovery does not write
+to game files. It still requires the original home, Steam and library identities,
+then independently verifies the prefix, user files, licensed DLL and tool.
+Prepare, Finish and status continue to reject a changed game directory.
+
+For a preview 1 transaction stranded by that condition, keep its original checkout
+and records, then use a separate verified preview 2 checkout for
+`./setup composed rollback`. The runtime contract is unchanged and rollback uses the recorded
+helper. Stop if any other identity or content check fails. This is recovery, not
+an in-place upgrade; do not edit the journals or replace managed files.
+
 The following sections describe legacy recovery and remain relevant to existing
 v0.1/v0.2 installations.
 

@@ -2,18 +2,18 @@
 
 # Experimental composed preview
 
-**v0.3.0-preview.1 is for controlled testing. A real account/game installation
-passed repeat menu/profile loading and a short Free Play drive with normal exit
-in a SteamOS Venus VM with a scoped workaround. The Hakone benchmark still stalls;
-a completed race, measured performance, and physical Steam Deck gameplay remain
-unverified.** It packages a complete
+**v0.3.0-preview.2 is for controlled testing. Installation, recovery and runtime
+checks passed in a SteamOS VM. Earlier short driving and normal exit passed with
+a scoped Venus workaround, but preview 2 retesting stalled before completing a
+lap. Hakone benchmark loading remains unresolved. Measured performance and
+physical Steam Deck gameplay remain unverified.** It packages a complete
 custom Proton tool and separates user integration from that tool's immutable
 payload. [Evidence and limits](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
 
 Use a fresh test environment. If you already play successfully, keep your current
 tool and recovery records. This preview refuses an existing managed tool, user
 payload, or unfinished legacy transaction; it does not migrate an installed v0.2
-setup. The old v0.2 fresh-download path remains blocked because stock GE lacks the
+setup. The old v0.2 fresh-download path is retired because stock GE lacks the
 required Wine changes. The old Xodus binaries also predate the
 [dependency security fixes](https://github.com/volcmen/xodus/blob/850ec9477e00117960ca09ad38c6154acc56c16d/SECURITY-DEPENDENCIES.md).
 
@@ -22,21 +22,20 @@ required Wine changes. The old Xodus binaries also predate the
 - Arch Linux or SteamOS x86_64, native Steam, Python 3.11+, Flatpak, and a working user systemd session.
 - Your licensed Steam edition of Forza Motorsport, AppID `2440510`, installed in one identifiable library. Additional libraries are recognized; actual microSD hot-removal is untested.
 - Your own licensed Microsoft threading DLL at an absolute path. No Microsoft binaries are distributed.
-- Space for the game plus at least 12 GiB free in your home and 8 GiB in the Steam root during staging. Recovery copies remain after rollback.
+- Space for the game, at least 30 GiB free on its filesystem for Finish, plus at least 12 GiB free in your home and 8 GiB in the Steam root during staging. Doctor warns below 100 GiB on the game filesystem. Recovery copies remain after rollback.
 - KDE Wallet or another existing Secret Service provider. On SteamOS use the existing KWallet interface; keep the OS read-only.
 
 In Desktop Mode, open Konsole. Run as your normal desktop user, without `sudo`:
 
 ```bash
-git clone --branch v0.3.0-preview.1 --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-preview
+git clone --branch v0.3.0-preview.2 --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-preview
 cd forza-preview
 ./setup platform-check
 ```
 
-This tagged diagnostic uses the older native prerequisites and can report GUI
-libraries missing on SteamOS. The Flatpak below supplies those GUI libraries.
-For the current preview-aware, read-only diagnostic, use the separate
-[readiness checkout](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck#check-your-system-first).
+This preview includes the composed-aware diagnostic: it checks native service
+libraries and Flatpak, plus access and free space on the actual game filesystem.
+GTK, WebKit and SDL for the GUI are supplied by the preview Flatpak.
 Resolve an ambiguous game/prefix layout,
 missing native service libraries, or duplicate DLL filenames before proceeding.
 Do not delete game DLLs just because a diagnostic reports case collisions.
@@ -52,13 +51,13 @@ before changing runtime components. The DLL is not included in any download.
 
 ## 2. Download and verify the preview inputs
 
-Download these three assets from the [preview release](https://github.com/volcmen/forza-motorsport-linux/releases/tag/v0.3.0-preview.1)
+Download these three assets from the [preview release](https://github.com/volcmen/forza-motorsport-linux/releases/tag/v0.3.0-preview.2)
 into a new directory. Keep the checkout and inputs for recovery:
 
 ```bash
 mkdir artifacts
 cd artifacts
-release=https://github.com/volcmen/forza-motorsport-linux/releases/download/v0.3.0-preview.1
+release=https://github.com/volcmen/forza-motorsport-linux/releases/download/v0.3.0-preview.2
 for asset in GE-Proton11-3-FM-composed-preview.tar.gz forza-composed-user-bundle-v1.tar.zst forza-xodus-preview.flatpak; do
   curl --fail --location --retry 3 --proto '=https' --tlsv1.2 --output "$asset" "$release/$asset" || exit
 done
@@ -145,10 +144,10 @@ installed native path on a suitable Arch desktop. Do not post authentication log
 or tokens. Apply the exact Steam launch options printed by Finish; print them again
 with `./scripts/print-steam-options`. Then follow [Play and verify](https://github.com/volcmen/forza-motorsport-linux/wiki/Play-and-verify).
 
-After reboot, the tagged `v0.3.0-preview.1` native launcher can encounter an
-inactive KDE Secret Service. Use the [tested wallet-activation workaround](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck#wallet-activation-after-reboot)
-before launching. The later launcher correction is described there; preserve
-your accepted installation instead of replacing managed files by hand.
+Preview 2 activates the existing KDE Secret Service when starting a game session.
+Existing preview 1 installations can use the [documented wallet workaround](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck#wallet-activation-after-reboot).
+Preserve accepted installations and recovery records; this release does not
+perform an in-place migration or authorize replacing managed files by hand.
 
 For the SteamOS overlay, start it while the game/Xodus service is running:
 

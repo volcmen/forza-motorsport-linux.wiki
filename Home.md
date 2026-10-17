@@ -10,8 +10,8 @@ The experimental v0.3 preview packages a complete custom Proton tool with a
 recoverable installer and SteamOS GUI app. Controlled VM tests passed, and a
 Venus workaround enabled repeat menu/profile loading and a short Free Play drive
 with normal exit.
-[The Hakone benchmark still stalls; a completed race, measured performance, and physical Deck gameplay are unverified](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
-Preserve an existing working setup. Fresh v0.2 bootstrap remains blocked.
+[Preview 2 retesting stalled before completing a lap; Hakone benchmark loading remains unresolved, and performance and physical Deck gameplay are unverified](https://github.com/volcmen/forza-motorsport-linux/wiki/Steam-Deck).
+Preserve an existing working setup. Fresh v0.2 bootstrap is retired; use the composed preview for new installations.
 
 ## Is this for my system?
 

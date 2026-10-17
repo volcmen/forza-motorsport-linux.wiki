@@ -2,10 +2,11 @@
 
 # Steam Deck and SteamOS
 
-**The v0.3.0-preview.1 installer and runtime passed controlled SteamOS VM tests.
-Real Microsoft sign-in, repeat menu/profile loading, and a short Free Play drive
-with normal exit subsequently passed with a scoped Venus presentation workaround.
-Hakone benchmark loading remains unresolved.
+**The v0.3.0-preview.2 installer and runtime passed local SteamOS VM checks.
+Earlier real Microsoft sign-in, repeat menu/profile loading, and a short Free Play
+drive with normal exit passed with a scoped Venus presentation workaround.
+Preview 2 retesting found a race stall before completing a lap; Hakone benchmark
+loading also remains unresolved.
 Physical Steam Deck gameplay is not yet validated.** The preview supplies a
 complete custom Proton tool, a separate user bundle, and a Flatpak login/overlay
 app. SteamOS stays read-only. Use [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install)
@@ -17,13 +18,13 @@ to undo them. Preserve an existing working setup; use a fresh test environment.
 In Desktop Mode, open Konsole and run as your normal user:
 
 ```bash
-git clone --branch main --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-readiness
+git clone --branch v0.3.0-preview.2 --depth 1 https://github.com/volcmen/forza-motorsport-linux.git forza-readiness
 cd forza-readiness
 ./setup platform-check
 ```
 
-This separate checkout provides current diagnostics; keep the tagged installation
-checkout and recovery inputs described in [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install).
+This tagged checkout includes the current diagnostic and installer corrections.
+Keep the installation checkout and recovery inputs described in [Install](https://github.com/volcmen/forza-motorsport-linux/wiki/Install).
 The read-only command needs Python 3.11 or newer, without `uv`, `sudo`, or system
 package changes. Start native Steam first so its library metadata exists. It
 reports dependencies, user services, Secret Service, game/prefix candidates,
@@ -32,10 +33,10 @@ including mounted microSD metadata, without proving physical storage behavior.
 It never creates a prefix, copies/deletes DLLs, selects an ambiguous installation,
 or uploads results. `./setup platform-check --json` omits private library paths.
 
-The current `main` checkout also checks read/write/search access to the actual
+Preview 2 also checks read/write/search access to the actual
 game directory and reports free space on its filesystem. This catches a game
 folder mounted separately from the library root. It performs no write probe and
-does not change permissions. The tagged preview predates these extra checks.
+does not change permissions. The older preview 1 predates these extra checks.
 
 Current diagnostics default to the composed preview: native service libraries
 and the `flatpak` command are required; GTK, WebKit and SDL for the GUI come from
@@ -44,9 +45,9 @@ composed Finish checks their exact commits and permissions. Missing native
 service libraries and ambiguous layouts still need resolution.
 
 For an older native v0.2 setup, run `./setup platform-check --profile legacy` from
-this diagnostic checkout. That profile retains native GUI checks and the blocked
-fresh-bootstrap warning. The tagged preview predates profile selection and still
-uses the old native checks. A passing diagnostic establishes prerequisites,
+this diagnostic checkout. That profile retains native GUI checks and reports
+that fresh legacy acquisition is retired. Preview 1 predates profile selection
+and still uses the old native checks. A passing diagnostic establishes prerequisites,
 not gameplay. See the [feedback review](https://github.com/volcmen/forza-motorsport-linux/blob/main/evidence/community-feedback-2026-10-17.md)
 for the contributor reports and validation behind these corrections.
 
@@ -129,7 +130,8 @@ remaining limits.
 The reboot exposed a native-launcher failure when KDE's existing Secret Service
 had not started. [PR #17](https://github.com/volcmen/forza-motorsport-linux/pull/17)
 adds activation of the existing desktop provider before a new Xodus session.
-The tagged `v0.3.0-preview.1` checkout predates that correction. On the tested
+Preview 2 includes that correction and passed a fresh post-boot service launch.
+The older `v0.3.0-preview.1` checkout predates it. On the tested
 SteamOS KDE image, an existing installation can use this session-scoped workaround
 before launching the game:
 
@@ -142,6 +144,29 @@ This uses the installed KDE provider. Preserve the accepted installation files;
 replacing its managed launcher manually invalidates integrity checks. The fix
 addresses service startup; it does not establish successful game-menu or gameplay
 behavior.
+
+## Preview 2 maintenance qualification, October 17
+
+The [new qualification record](https://github.com/volcmen/forza-motorsport-linux/blob/v0.3.0-preview.2/evidence/preview-2-validation-2026-10-17.md)
+uses the real-account VM, its existing Steam prefix and the unchanged verified
+runtime packages. Recovery after the game filesystem was remounted passed.
+Fresh tool/user Prepare and Finish passed after the corrected disk check caught
+20 GiB free and the dedicated test disk was expanded. The OS remained read-only.
+The installed runtime passed 26 API tests and 18 storage checks.
+
+The game loaded its saved profile and a one-lap Brands Hatch Indy event, then
+stalled with the lap timer at 00:46.858. This is a failed complete-race test,
+separate from the earlier short driving and normal-exit result. Do not read
+installer success or the earlier menu result as a race-stability guarantee.
+Disabling ntsync did not finish loading the comparison event within three
+minutes. The run with native threading DLL loading disabled exited before the title
+screen, although the standalone API test still passed. A native control with the
+same tracing also exited during shader loading, so the exit cause was not
+isolated. The licensed DLL requirement remains. These results apply to this
+pinned runtime and VM. Later native launches still exited early after a complete
+VM restart. Final composed status and the licensed-file integrity check passed.
+The original Steam options and local driving-assist selections were restored;
+the assist restoration could not be confirmed in the game UI.
 
 ## What virtualization establishes
 
